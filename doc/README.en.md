@@ -282,7 +282,51 @@ The images build the package with the recipe `apitest_git.bb` in
 
 ## Authors and license
 
-Sven Hoefer (vanhofen) wrote the plugin; the Tuxbox project added the
-start by `pyclient` and the version. The plugin is under the GNU
-General Public License, version 2 or, at your option, any later
-version; see `LICENSE` and the head of `plugin/apitest.py`.
+TangoCash wrote the plugin in November 2026, in the Neutrino source
+tree of a compatible fork. On 23 November 2026, Sven Hoefer (vanhofen)
+moved it into that fork's plugin collection and changed it there. The
+Tuxbox project added the call with arguments from `pyclient` and the
+version number.
+
+The plugin was taken over from that plugin collection; the commits
+name their source in their messages (`Origin commit data`). The
+history of this repository begins with the move into the collection.
+The commits before it are in the Neutrino tree of the fork.
+
+Neither TangoCash nor vanhofen put a copyright line into the file; we
+take the authors from the commits. The only copyright line in the
+file is for the part the Tuxbox project added:
+
+```
+Copyright (C) 2026 Tuxbox-Project (call with arguments, version)
+```
+
+This repository distributes the plugin under the GNU General Public
+License, version 2 or, at your option, any later version
+(GPL-2.0-or-later), see `LICENSE`. This is how we arrive at that
+license:
+
+- The head of `plugin/apitest.py` has carried this notice since the
+  first version of 2 November 2026, and it reads the same, word for
+  word, today:
+
+  ```
+  This program is free software; you can redistribute it and/or
+  modify it under the terms of the GNU General Public License
+  as published by the Free Software Foundation; either version 2
+  of the License, or (at your option) any later version.
+  ```
+
+- TangoCash put it there, and every later change was made to a file
+  that carried it, so we take all of them to be under it.
+- The fork's Neutrino tree, where the plugin began, and its plugin
+  collection each have a file `COPYING` at their top level with the
+  GNU General Public License, version 2. Those files, like our
+  `LICENSE`, hold the text of version 2. That text lets a program's
+  own notice add "or any later version"; the notice in
+  `plugin/apitest.py` does, so we follow it.
+- The part the Tuxbox project added is under the same license.
+
+This is our reading of the file and its history, not a statement by
+the authors. If you are one of the authors and want a copyright line
+added, or see the license differently, please open an issue.
