@@ -404,13 +404,13 @@ def test_widgets():
 		check_screen("cpicture", "new(parent=…)", lambda: p)
 		check_screen("cpicture", "getWidth/getHeight",
 			     lambda: (p.getWidth(), p.getHeight()))
-		check_screen("cpicture", "setCenterPos", lambda: p.setCenterPos(x=20, y=100))
+		check_screen("cpicture", "setCenterPos", lambda: p.setCenterPos())
 		check_screen("cpicture", "doPaintBg", lambda: p.doPaintBg(paint_bg=False))
 	else:
 		results.append(("cpicture", "no picture on the box to show", False, ""))
 	s = signalbox.new(parent=w, x=20, y=220)
 	check_screen("signalbox", "new(parent=…)", lambda: s)
-	check_screen("signalbox", "setCenterPos", lambda: s.setCenterPos(x=20, y=220))
+	check_screen("signalbox", "setCenterPos", lambda: s.setCenterPos())
 	check_screen("cwindow", "setCaption", lambda: w.setCaption(caption="renamed"))
 	check_screen("cwindow", "setWindowColor",
 		     lambda: w.setWindowColor(color_frame=COL["MENUHEAD"]))
@@ -424,7 +424,7 @@ def test_widgets():
 	check_screen("ctext", "scroll", lambda: t.scroll())
 	check_screen("ctext", "setText", lambda: t.setText(text="ctext, again"))
 	check_screen("ctext", "getLines", lambda: t.getLines(text="one\ntwo\nthree"))
-	check_screen("ctext", "enableUTF8", lambda: t.enableUTF8(enable=True))
+	check_screen("ctext", "enableUTF8", lambda: t.enableUTF8(utf8_encoded=True))
 	check_screen("ctext", "paint()", lambda: t.paint())
 	check_screen("ctext", "hide()", lambda: t.hide())
 	check_screen("cwindow", "hide()", lambda: w.hide())
