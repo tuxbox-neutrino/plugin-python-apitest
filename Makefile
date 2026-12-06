@@ -13,19 +13,21 @@ PLUGIN_NAME := apitest
 PLUGIN_DIR ?= $(PREFIX)/$(PLUGIN_SUBDIR)
 
 SOURCE_DIR ?= $(CURDIR)/plugin
+PLUGIN_SRC := $(SOURCE_DIR)/$(PLUGIN_NAME)
 PLUGIN_PY  := $(SOURCE_DIR)/$(PLUGIN_NAME).py
 PLUGIN_CFG := $(SOURCE_DIR)/$(PLUGIN_NAME).cfg
 
 INSTALL ?= install
 RM      ?= rm -f
+RMR     ?= rm -rf
 MKDIR   ?= install -d
 PYTHON  ?= python3
 
 all:
 	@echo "Nothing to build - Python plugin"
 
-# Neutrino finds the script by the name of its description, so both files
-# get the same name.
+# Neutrino finds the script by the name of its description, and the script
+# finds its directory by its own name, so all three get the same name.
 define compute_names
 name='$(PLUGIN_NAME)'; \
 name="$(PROGRAM_PREFIX)$${name}$(PROGRAM_SUFFIX)"; \
@@ -37,7 +39,8 @@ if [ -z "$$name" ]; then \
 	exit 1; \
 fi; \
 py_dst="$$name.py"; \
-cfg_dst="$$name.cfg"
+cfg_dst="$$name.cfg"; \
+dir_dst="$$name"
 endef
 
 # Files are installed one by one instead of "cp -a" so that no build host
@@ -46,14 +49,18 @@ install:
 	@set -e; \
 	$(call compute_names); \
 	$(MKDIR) "$(DESTDIR)$(PLUGIN_DIR)"; \
+	$(MKDIR) "$(DESTDIR)$(PLUGIN_DIR)/$$dir_dst"; \
 	$(INSTALL) -m 0644 "$(PLUGIN_PY)" "$(DESTDIR)$(PLUGIN_DIR)/$$py_dst"; \
-	$(INSTALL) -m 0644 "$(PLUGIN_CFG)" "$(DESTDIR)$(PLUGIN_DIR)/$$cfg_dst"
+	$(INSTALL) -m 0644 "$(PLUGIN_CFG)" "$(DESTDIR)$(PLUGIN_DIR)/$$cfg_dst"; \
+	$(INSTALL) -m 0644 "$(PLUGIN_SRC)/VERSION" \
+		"$(DESTDIR)$(PLUGIN_DIR)/$$dir_dst/VERSION"
 
 uninstall:
 	@set -e; \
 	$(call compute_names); \
 	$(RM) "$(DESTDIR)$(PLUGIN_DIR)/$$py_dst"; \
-	$(RM) "$(DESTDIR)$(PLUGIN_DIR)/$$cfg_dst"
+	$(RM) "$(DESTDIR)$(PLUGIN_DIR)/$$cfg_dst"; \
+	$(RMR) "$(DESTDIR)$(PLUGIN_DIR)/$$dir_dst"
 
 # The plugin runs only inside Neutrino, which brings the module it imports.
 # Reading the file here catches a syntax error before a build, and writes

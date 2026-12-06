@@ -18,7 +18,7 @@
 # whatever else is. The calls that take the screen - the menu, the message
 # box, the widgets and the blanking - are the ones that show something.
 #
-# Copyright (C) 2026 Tuxbox-Project (call with arguments)
+# Copyright (C) 2026 Tuxbox-Project (call with arguments, version)
 #
 # This program is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General Public License
@@ -45,6 +45,17 @@ SCRATCH = "/tmp/apitest"
 LOGFILE = "/tmp/apitest.log"
 
 results = []
+
+
+def version():
+	"""The plugin's version: the package puts it into a file VERSION in a
+	directory that is named like the script and lies beside it. A script
+	copied to a box on its own has none and answers nothing."""
+	try:
+		with open(os.path.splitext(__file__)[0] + "/VERSION") as f:
+			return f.read().strip()
+	except OSError:
+		return ""
 
 
 def check(area, what, call):
@@ -93,7 +104,7 @@ def failures():
 
 def report():
 	"""The whole run as text, one line a call."""
-	lines = ["Neutrino Python API test", ""]
+	lines = [("Neutrino Python API test " + version()).rstrip(), ""]
 	lines.append("API version %s.%s" % (APIVERSION["MAJOR"], APIVERSION["MINOR"]))
 	lines.append("Python %s" % sys.version.split()[0])
 	lines.append(summary())
@@ -533,7 +544,7 @@ def picker():
 	"""The picker: one entry per area, and the two that run or show the lot.
 	This menu is itself the menu binding, so it is what that one is tried
 	with as well."""
-	m = menu.new(name="Python API test")
+	m = menu.new(name=("Python API test " + version()).rstrip())
 	for name, _run in AREAS:
 		m.addItem(type="forwarder", name=name,
 			  action=lambda item, n=name: run_area(n))
