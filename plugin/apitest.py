@@ -525,16 +525,27 @@ QUIET = [test_constants, test_misc, test_configfile, test_filehelpers,
 	 test_curl, test_video, test_threads]
 
 
+def run_guarded(run):
+	"""Runs one area. An error outside a single call, in making the object
+	the calls are tried on, say, ends that area only and is written down,
+	so that the areas after it still run and the report is still made."""
+	try:
+		run()
+	except Exception as err:
+		results.append((run.__name__[len("test_"):], "the area stopped early",
+				False, "%s: %s" % (type(err).__name__, err)))
+
+
 def run_quiet():
 	for run in QUIET:
-		run()
+		run_guarded(run)
 	show_report()
 
 
 def run_area(name):
 	for area, run in AREAS:
 		if area == name:
-			run()
+			run_guarded(run)
 			show_report()
 			return MENU_RETURN["REPAINT"]
 	return MENU_RETURN["EXIT"]
@@ -574,7 +585,7 @@ def run_named(names):
 			return "apitest: no area is called %s\nareas: quiet %s\n" % (
 				name, " ".join(run.__name__[len("test_"):] for _name, run in AREAS))
 	for run in runs:
-		run()
+		run_guarded(run)
 	write_report()
 	return report()
 

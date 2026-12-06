@@ -195,6 +195,10 @@ Python 3.13.5
 Every line is one call: its name, `ok` or `FAIL`, and what the call
 answered. After `FAIL` stands the error instead.
 
+An area that cannot go on, because Neutrino does not hand out the
+object its calls are tried on, say, gets a `FAIL` line "the area
+stopped early". The areas after it still run.
+
 `ok` means that the call came back without an error. It does not mean
 that the answer is the one you expect, so read the answer as well. The
 downloads show that: on a build whose web server does not listen on

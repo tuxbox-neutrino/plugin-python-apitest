@@ -199,6 +199,11 @@ Python 3.13.5
 Jede Zeile ist ein Aufruf: sein Name, `ok` oder `FAIL` und was der
 Aufruf geantwortet hat. Nach `FAIL` steht stattdessen der Fehler.
 
+Ein Bereich, der nicht weiterkommt, etwa weil Neutrino das Objekt
+nicht herausgibt, an dem seine Aufrufe ausprobiert werden, bekommt
+eine `FAIL`-Zeile „the area stopped early“. Die Bereiche danach laufen
+trotzdem.
+
 `ok` heißt, dass der Aufruf ohne Fehler zurückgekommen ist. Es heißt
 nicht, dass die Antwort die erwartete ist; lies also auch die Antwort.
 Die Downloads zeigen das: Auf einem Bau, dessen Webserver nicht auf
