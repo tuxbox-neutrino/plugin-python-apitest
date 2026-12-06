@@ -8,11 +8,17 @@
 # out. The entries that need nobody at the box are run in one go by the last
 # one, and what was written down is shown and also put in a log on the box.
 #
+# Started with arguments, as pyclient starts a script, it shows no picker:
+# it runs the areas the arguments name, "quiet" for the ones that need
+# nobody, and hands the report back as its result.
+#
 # Nothing here changes the box: the settings the config file binding writes
 # and the files the file helper binding makes live under a directory of their
 # own in /tmp, and the download is the box's own web server, which is up
 # whatever else is. The calls that take the screen - the menu, the message
 # box, the widgets and the blanking - are the ones that show something.
+#
+# Copyright (C) 2026 Tuxbox-Project (call with arguments)
 #
 # This program is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General Public License
@@ -28,6 +34,7 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import os
+import sys
 import time
 
 from neutrino import APIVERSION, CC, COL, CORNER, CURL, DIR, DYNFONT, FONT, MENU_RETURN, NMODE, OFFSET, PLAYSTATE, POSTMSG, RC, SCREEN, TEXT_ALIGNMENT, configfile, cprogresswindow, cpicture, ctext, curl, cwindow, filehelpers, header, hint, hintbox, hourglass, menu, messagebox, misc, signalbox, stringinput, threads, video, window
@@ -84,10 +91,11 @@ def failures():
 	return [r for r in results if not r[2]]
 
 
-def write_report():
-	"""The whole run, one line a call, in a file a box can be asked for."""
+def report():
+	"""The whole run as text, one line a call."""
 	lines = ["Neutrino Python API test", ""]
 	lines.append("API version %s.%s" % (APIVERSION["MAJOR"], APIVERSION["MINOR"]))
+	lines.append("Python %s" % sys.version.split()[0])
 	lines.append(summary())
 	lines.append("")
 	area = ""
@@ -97,11 +105,14 @@ def write_report():
 			lines.append("[%s]" % area)
 		lines.append("  %-30s %s%s" % (what, "ok" if ok else "FAIL",
 					       "   " + detail if detail else ""))
-	lines.append("")
-	scratch()
+	return "\n".join(lines) + "\n"
+
+
+def write_report():
+	"""The report in a file a box can be asked for."""
 	try:
 		with open(LOGFILE, "w") as f:
-			f.write("\n".join(lines) + "\n")
+			f.write(report())
 	except OSError as err:
 		return "/tmp is not writable: %s" % err
 	return LOGFILE
@@ -535,9 +546,32 @@ def picker():
 	m.exec()
 
 
-picker()
+def run_named(names):
+	"""The run for a caller that is not at the box: the areas it names, in
+	the order it names them, and the report as text. An area goes by the
+	name of its function without the "test_"; "quiet" stands for the ones
+	that need nobody, and so does no name at all. A name that is not an
+	area runs nothing and answers the names there are."""
+	by_name = dict((run.__name__[len("test_"):], run) for _name, run in AREAS)
+	runs = []
+	for name in names or ["quiet"]:
+		if name == "quiet":
+			runs.extend(QUIET)
+		elif name in by_name:
+			runs.append(by_name[name])
+		else:
+			return "apitest: no area is called %s\nareas: quiet %s\n" % (
+				name, " ".join(run.__name__[len("test_"):] for _name, run in AREAS))
+	for run in runs:
+		run()
+	write_report()
+	return report()
 
 
-
-
-
+# From the menu a script is started with its own path as the only argument.
+# pyclient adds the name it was asked for and then the caller's arguments,
+# and prints the global "result" when the script has ended.
+if len(sys.argv) > 1:
+	result = run_named(sys.argv[2:])
+else:
+	picker()
