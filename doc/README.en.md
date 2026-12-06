@@ -293,11 +293,13 @@ name their source in their messages (`Origin commit data`). The
 history of this repository begins with the move into the collection.
 The commits before it are in the Neutrino tree of the fork.
 
-Neither TangoCash nor vanhofen put a copyright line into the file; we
-take the authors from the commits. The only copyright line in the
-file is for the part the Tuxbox project added:
+Neither TangoCash nor vanhofen put a copyright line into the file. We
+added one for each of them, with the author and the year from the
+commits, above the line for the part the Tuxbox project added:
 
 ```
+Copyright (C) 2026 TangoCash
+Copyright (C) 2026 Sven Hoefer (vanhofen)
 Copyright (C) 2026 Tuxbox-Project (call with arguments, version)
 ```
 
@@ -328,5 +330,6 @@ license:
 - The part the Tuxbox project added is under the same license.
 
 This is our reading of the file and its history, not a statement by
-the authors. If you are one of the authors and want a copyright line
-added, or see the license differently, please open an issue.
+the authors. If you are one of the authors and want your copyright
+line changed or removed, or see the license differently, please open
+an issue.

@@ -302,11 +302,13 @@ Historie dieses Repositorys beginnt mit dem Umzug in die Sammlung. Die
 Commits davor stehen im Neutrino-Baum des Forks.
 
 Weder TangoCash noch vanhofen hat eine Copyright-Zeile in die Datei
-gesetzt; die Autoren nennen wir nach den Commits. Die einzige
-Copyright-Zeile der Datei gilt dem Teil, den das Tuxbox-Projekt
+gesetzt. Wir haben für beide je eine ergänzt, mit Autor und Jahr aus
+den Commits, über der Zeile für den Teil, den das Tuxbox-Projekt
 ergänzt hat:
 
 ```
+Copyright (C) 2026 TangoCash
+Copyright (C) 2026 Sven Hoefer (vanhofen)
 Copyright (C) 2026 Tuxbox-Project (call with arguments, version)
 ```
 
@@ -340,6 +342,6 @@ Lizenz:
   Lizenz.
 
 Das ist unsere Lesart der Datei und ihrer Geschichte, keine Aussage
-der Autoren. Wenn du zu den Autoren gehörst und eine Copyright-Zeile
-ergänzt haben möchtest oder die Lizenz anders siehst, eröffne bitte
-ein Issue.
+der Autoren. Wenn du zu den Autoren gehörst und deine Copyright-Zeile
+geändert oder entfernt haben möchtest oder die Lizenz anders siehst,
+eröffne bitte ein Issue.

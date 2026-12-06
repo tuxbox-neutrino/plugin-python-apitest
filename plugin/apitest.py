@@ -18,6 +18,8 @@
 # whatever else is. The calls that take the screen - the menu, the message
 # box, the widgets and the blanking - are the ones that show something.
 #
+# Copyright (C) 2026 TangoCash
+# Copyright (C) 2026 Sven Hoefer (vanhofen)
 # Copyright (C) 2026 Tuxbox-Project (call with arguments, version)
 #
 # This program is free software; you can redistribute it and/or
